@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY Inventory — تحميل</title>
+<meta name="description" content="MY Inventory: inventory, sales and invoices app that works offline. Download for Windows and Android.">
+<link rel="icon" href="icon.png">
+<style>
+  /* ألوان تطبيق MY Inventory (lib/core/theme.dart) — نفس صفحة الخصوصية */
+  :root {
+    --green: #1E8A4C; --green-text: #1A7D45; --on-green: #FFFFFF; --light: #DFF5E7; --bg: #F7FBF8;
+    --card: #FFFFFF; --ink: #1F2A24; --muted: #5F6B64; --border: #DCE7E0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --green: #4CC982; --green-text: #4CC982; --on-green: #0D1F15; --light: #1F3A2B; --bg: #101713;
+            --card: #18211C; --ink: #E6EFE9; --muted: #A3B2A9; --border: #2C3A32; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font-family: "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif; line-height: 1.7; }
+  header { background: var(--light); border-bottom: 1px solid var(--border); }
+  .bar { max-width: 960px; margin: 0 auto; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+  .bar img { width: 40px; height: 40px; border-radius: 10px; }
+  .bar .name { font-weight: 700; font-size: 20px; flex: 1; }
+  .bar button { font: inherit; font-weight: 600; color: var(--green-text); background: var(--card);
+                border: 1px solid var(--border); border-radius: 20px; padding: 6px 16px; cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  main { max-width: 960px; margin: 0 auto; padding: 28px 16px 48px; }
+
+  .hero { text-align: center; }
+  .hero img.icon { width: 96px; height: 96px; border-radius: 22px; }
+  .hero h1 { margin: 10px 0 0; font-size: 34px; line-height: 1.2; }
+  .hero .tag { margin: 6px 0 0; font-size: 19px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .chips li { background: var(--light); color: var(--green-text); font-weight: 600; font-size: 14px;
+              border-radius: 20px; padding: 4px 14px; }
+
+  .downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 28px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+  .card h2 { margin: 0 0 4px; font-size: 21px; display: flex; align-items: center; gap: 10px; }
+  .card h2 svg { width: 26px; height: 26px; fill: var(--green); flex: none; }
+  .card .req { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;
+         background: var(--green); color: var(--on-green); font-weight: 700; font-size: 17px;
+         border-radius: 12px; padding: 12px 16px; margin-top: 10px; }
+  .btn small { font-weight: 500; opacity: .85; }
+  .btn.outline { background: transparent; color: var(--green-text); border: 1.5px solid var(--green); }
+  .btn.soon { background: var(--light); color: var(--muted); cursor: default; }
+  .alt { display: block; margin-top: 10px; font-size: 14px; }
+  details { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 10px; font-size: 15px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--green-text); }
+  details ol { margin: 8px 0 0; padding-inline-start: 20px; }
+
+  .shot { margin-top: 28px; }
+  .shot img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--border);
+              box-shadow: 0 6px 24px rgba(30,138,76,.10); }
+
+  .plans { margin-top: 22px; background: var(--light); border-radius: 16px; padding: 16px 18px; }
+  .plans h2 { margin: 0 0 4px; font-size: 19px; color: var(--green-text); }
+  .plans p { margin: 0; }
+
+  a { color: var(--green-text); }
+  footer { color: var(--muted); text-align: center; font-size: 14px; margin-top: 32px; }
+  footer a { margin: 0 8px; }
+  [data-lang] { display: none; }
+  html[lang="ar"] [data-lang="ar"], html[lang="en"] [data-lang="en"] { display: block; }
+  html[lang="ar"] span[data-lang="ar"], html[lang="en"] span[data-lang="en"] { display: inline; }
+  bdi { unicode-bidi: isolate; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <img src="icon.png" alt="">
+    <div class="name">MY Inventory</div>
+    <button id="lang" type="button" aria-label="Switch language">English</button>
+  </div>
+</header>
+
+<main>
+<!-- =========================================================== العربي -->
+<div data-lang="ar">
+  <section class="hero">
+    <img class="icon" src="icon.png" alt="">
+    <h1>MY Inventory</h1>
+    <p class="tag">إدارة المخزون والمبيعات والفواتير، دون إنترنت</p>
+    <ul class="chips">
+      <li>يعمل دون إنترنت</li><li>فواتير PDF وواتساب</li><li>الديون والمصاريف</li><li>تقارير وأرباح</li><li>عربي وإنكليزي</li>
+    </ul>
+  </section>
+
+  <div class="downloads">
+    <div class="card">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>للكمبيوتر (Windows)</h2>
+      <p class="req"><bdi dir="ltr">Windows 10</bdi> أو 11 <bdi dir="ltr">(64-bit)</bdi></p>
+      <a class="btn soon" data-store aria-disabled="true">متجر مايكروسوفت <small>— قريباً</small></a>
+      <a class="btn outline" href="https://github.com/myinventory-app/myinventory-app.github.io/releases/latest/download/MY-Inventory-Windows.zip">تحميل مباشر <small>(ZIP · <bdi>18 MB</bdi>)</small></a>
+      <details>
+        <summary>طريقة التثبيت (التحميل المباشر)</summary>
+        <ol>
+          <li>فك ضغط الملف (كليك يمين ← Extract All).</li>
+          <li>شغّل <bdi>MyInventory.exe</bdi> من داخل المجلد.</li>
+          <li>إذا ظهر "Windows protected your PC": اضغط More info ثم Run anyway.</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.5 19.4 6.4a.5.5 0 0 0-.9-.5l-1.8 3.2A10.9 10.9 0 0 0 12 8a10.9 10.9 0 0 0-4.7 1.1L5.5 5.9a.5.5 0 0 0-.9.5l1.8 3.1A10 10 0 0 0 1 18h22a10 10 0 0 0-5.4-8.5zM7 15.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>للموبايل (Android)</h2>
+      <p class="req">Android 7 أو أحدث</p>
+      <a class="btn" href="https://github.com/myinventory-app/myinventory-app.github.io/releases/latest/download/MY-Inventory-Android.apk">تحميل التطبيق <small>(APK · <bdi>31 MB</bdi>)</small></a>
+      <a class="alt" href="https://github.com/myinventory-app/myinventory-app.github.io/releases/latest/download/MY-Inventory-Android-old-phones.apk">موبايل قديم ولم يعمل عليه؟ حمّل نسخة الأجهزة القديمة (<bdi>28 MB</bdi>)</a>
+      <details>
+        <summary>طريقة التثبيت</summary>
+        <ol>
+          <li>اضغط "تحميل التطبيق" وانتظر انتهاء التحميل.</li>
+          <li>افتح الملف من الإشعارات أو من مجلد التنزيلات.</li>
+          <li>إذا طلب الجهاز "السماح بالتثبيت من هذا المصدر": وافق، ثم اضغط تثبيت.</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+
+  <div class="shot"><img src="shot-ar.jpg" alt="الشاشة الرئيسية في MY Inventory: المبيعات والأرباح والمصاريف والنواقص" loading="lazy" width="1280" height="720"></div>
+
+  <div class="plans">
+    <h2>مجاني للبدء</h2>
+    <p>التطبيق مجاني مع حدود، وكل نسخة جديدة تبدأ بتجربة "برو" مجانية لمدة 7 أيام.
+      للمزايا الكاملة اشترك من داخل التطبيق: الإعدادات ← الاشتراك.
+      لأي سؤال: <a href="https://wa.me/9647737920044" rel="noopener">واتساب الدعم</a>.</p>
+  </div>
+</div>
+
+<!-- =========================================================== English -->
+<div data-lang="en">
+  <section class="hero">
+    <img class="icon" src="icon.png" alt="">
+    <h1>MY Inventory</h1>
+    <p class="tag">Inventory, sales and invoices — fully offline</p>
+    <ul class="chips">
+      <li>Works offline</li><li>PDF invoices &amp; WhatsApp</li><li>Debts &amp; expenses</li><li>Reports &amp; profit</li><li>Arabic &amp; English</li>
+    </ul>
+  </section>
+
+  <div class="downloads">
+    <div class="card">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>Windows</h2>
+      <p class="req">Windows 10 or 11 (64-bit)</p>
+      <a class="btn soon" data-store aria-disabled="true">Microsoft Store <small>— coming soon</small></a>
+      <a class="btn outline" href="https://github.com/myinventory-app/myinventory-app.github.io/releases/latest/download/MY-Inventory-Windows.zip">Direct download <small>(ZIP · 18 MB)</small></a>
+      <details>
+        <summary>How to install (direct download)</summary>
+        <ol>
+          <li>Extract the file (right-click → Extract All).</li>
+          <li>Run MyInventory.exe from the folder.</li>
+          <li>If you see "Windows protected your PC": click More info, then Run anyway.</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.5 19.4 6.4a.5.5 0 0 0-.9-.5l-1.8 3.2A10.9 10.9 0 0 0 12 8a10.9 10.9 0 0 0-4.7 1.1L5.5 5.9a.5.5 0 0 0-.9.5l1.8 3.1A10 10 0 0 0 1 18h22a10 10 0 0 0-5.4-8.5zM7 15.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Android</h2>
+      <p class="req">Android 7 or newer</p>
+      <a class="btn" href="https://github.com/myinventory-app/myinventory-app.github.io/releases/latest/download/MY-Inventory-Android.apk">Download the app <small>(APK · 31 MB)</small></a>
+      <a class="alt" href="https://github.com/myinventory-app/myinventory-app.github.io/releases/latest/download/MY-Inventory-Android-old-phones.apk">Older phone and it didn't install? Get the version for older phones (28 MB)</a>
+      <details>
+        <summary>How to install</summary>
+        <ol>
+          <li>Tap "Download the app" and wait for it to finish.</li>
+          <li>Open the file from your notifications or the Downloads folder.</li>
+          <li>If asked to "allow installs from this source", allow it, then tap Install.</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+
+  <div class="shot"><img src="shot-en.jpg" alt="MY Inventory dashboard: sales, profit, expenses and low stock" loading="lazy" width="1280" height="720"></div>
+
+  <div class="plans">
+    <h2>Free to start</h2>
+    <p>The app is free with limits, and every new install starts with a free 7-day Pro trial.
+      For all features, subscribe inside the app: Settings → Subscription.
+      Questions? <a href="https://wa.me/9647737920044" rel="noopener">WhatsApp support</a>.</p>
+  </div>
+</div>
+
+<footer>
+  <span data-lang="ar">الإصدار <bdi>1.0.1</bdi></span><span data-lang="en">Version 1.0.1</span> ·
+  <a href="/privacy/" id="privacy">
+    <span data-lang="ar">سياسة الخصوصية</span><span data-lang="en">Privacy policy</span></a> ·
+  <bdi dir="ltr">© 2026 MY Inventory</bdi>
+</footer>
+</main>
+
+<script>
+  // اللغة: ?lang=en بالرابط، أو آخر اختيار، أو العربي (نفس صفحة الخصوصية)
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('lang'), pv = document.getElementById('privacy');
+    function set(l) {
+      root.lang = l;
+      root.dir = l === 'ar' ? 'rtl' : 'ltr';
+      btn.textContent = l === 'ar' ? 'English' : 'عربي';
+      document.title = l === 'ar' ? 'MY Inventory — تحميل' : 'MY Inventory — Download';
+      pv.href = '/privacy/?lang=' + l;
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    }
+    var q = new URLSearchParams(location.search).get('lang'), saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    set(q === 'en' || q === 'ar' ? q : (saved === 'en' ? 'en' : 'ar'));
+    btn.addEventListener('click', function () { set(root.lang === 'ar' ? 'en' : 'ar'); });
+  })();
+</script>
+</body>
+</html>
